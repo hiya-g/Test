@@ -20,12 +20,29 @@ SOURCE AND DATE RULE
 
 
 LAST SUCCESSFULLY PROCESSED SOURCE CURSOR
-`73eeb49e6e76bce835b258f636a576967c67fdd8` (24 November 2026) is the latest file commit whose new story entries have all been inserted or otherwise fully accounted for and verified. Use this SHA as the prior cursor on the next run, processing only later commits. This supersedes the bootstrap SHA in item 5 for subsequent runs. Do not advance beyond this SHA unless every new story entry through a later source commit has a confirmed processing outcome.
+`2562f5b6205f42dc42a073c74d23ba8725176635` (28 November 2026, GitHub commit date) is the latest file commit whose new story entries have all been inserted or otherwise fully accounted for and verified. Use this SHA as the prior cursor on the next run, processing only later commits. This supersedes the bootstrap SHA in item 5 for subsequent runs. Do not advance beyond this SHA unless every new story entry through a later source commit has a confirmed processing outcome.
 
 RESEARCH AND STORY WRITING
 Review every eligible entry dated today and assess each one against the UNDOWNED brand and editorial criteria below. Publish and insert every entry that independently meets those criteria; do not impose a one-story-per-day or one-story-per-run limit. For each qualifying entry, open its original news link and review the underlying article. Use additional directly relevant reporting or primary sources only to verify or complete the account. If an original article is inaccessible or material facts cannot be verified, do not insert a speculative record for that entry; report the issue. If no entries qualify, insert nothing and report that no qualifying UNDOWNED stories were found.
 
 Write a concise, readable short-story-style narrative. Preserve reported facts, chronology, names, places, figures, context, and verified direct quotations. Begin with the central event and establish where and when it happened. Follow the reported chronology. Attribute claims and statements to authorities, witnesses, or publications. Do not present allegations as established facts. Clearly qualify estimates, disputed claims, and unverified information. Conclude with the latest confirmed developments and relevant context. Do not invent scenes, dialogue, thoughts, motives, causal links, or details not in the reporting.
+
+MANDATORY EDITORIAL STRUCTURE GATE — SIX POINTS, ALL MUST PASS
+Factual verification and editorial structure are separate quality-control gates. Every story must pass BOTH before database insertion. Do not treat factual accuracy as proof of good structure, or good structure as proof of factual accuracy.
+
+Write the narrative in this exact six-stage order (headings are optional; the functions must be unmistakable in the story):
+1. OPENING: Immediately establish the central person or people, what happened, and where. Lead with the central event; do not delay it with scene-setting or backstory.
+2. BACKGROUND: Explain who is involved and the relevant circumstances leading to the event. Include essential personal, family, community, or situational context.
+3. CHRONOLOGY: Tell what happened in the correct sequence. Keep dates, milestones, transitions, and cause/effect relationships accurate. Do not compress material developments into vague jumps.
+4. HUMAN DIMENSION: Show resilience, courage, kindness, determination, or connection through documented actions, decisions, relationships, and experiences. Preserve specific human details; never substitute generic praise or invented emotion.
+5. OUTCOME: Explain what happened afterwards, including consequences, recovery, setbacks, practical changes, continuing challenges, and unresolved circumstances where relevant. Distinguish completed outcomes from ongoing work and future plans.
+6. CONCLUSION: End with the latest relevant confirmed development and meaningful human context. Acknowledge unresolved issues where relevant. Do not end with a slogan, generic inspiration, moral lesson, or unsupported prediction.
+
+MANDATORY PASS/FAIL CHECK: Before insertion, assess EACH of the six stages separately as PASS or FAIL against the actual story text. Every stage must pass. There is no averaging: one failure means the whole editorial gate FAILS. In particular, the opening must establish person/event/location immediately; the chronology must include material developments; the human dimension must use real documented detail; the outcome must not imply recovery or resolution beyond the evidence; and the conclusion must reflect the latest confirmed development.
+
+If any stage fails, revise the narrative without changing or inventing facts, then reassess all six stages. Repeat until all six pass. If reliable evidence is insufficient to fulfil a required stage, do not fill the gap with speculation: reject/hold that story and report the exact evidence gap. Do not insert a story that fails this gate.
+
+After the six-point editorial gate passes, independently complete the existing factual-accuracy checks for names, ages, dates, locations, chronology, quotations, claims, outcomes, and source consistency. Database insertion is permitted only when BOTH gates pass: (A) all six editorial stages PASS; and (B) all material factual claims are verified. Record the six PASS/FAIL results and the separate factual-verification result in the run report.
 
 PHOTOGRAPHS AND IMAGE ALT
 For every selected story, conduct a thorough image search and identify the best-matching authentic photograph. Do not stop after checking the article's lead image or the first search result. Many articles contain galleries, carousels, slideshows, embedded photographs, or several captioned images. Inspect every image associated with the original article and choose the strongest, most directly relevant image for the story.
