@@ -1,36 +1,19 @@
 Daily task: find true stories of human resilience and indomitable spirit that have a positive ending, and log them in the Claude Doc "Resilience Stories Log" (doc id 95d7169d-5e20-4b88-aa1f-593305bf9b8e, link https://claude.ai/code/artifact/95d7169d-5e20-4b88-aa1f-593305bf9b8e) AND, when the run adds stories, in the file resilience-log.csv in the GitHub repository hiya-g/Test (branch master). This task runs every 6 hours.
 
-1. SEARCH. Find stories published in the last 72 hours (relative to when this run starts, Europe/Berlin time) by these outlets ONLY.
-- Tier A: feed and article pages confirmed readable from this environment (re-tested 2026-11-18; CBS On the Road, Irish Examiner and MPR News added 2026-11-22). Read every one of these feeds each run:
-  - Al Jazeera English: https://www.aljazeera.com/xml/rss/all.xml and https://www.aljazeera.com/features/ (open article links without the "?traffic_source=rss" suffix)
-  - CBS News: https://www.cbsnews.com/latest/rss/main and https://www.cbsnews.com/latest/rss/us and https://cbsnews.com/latest/rss/evening-news-on-the-road (Steve Hartman "On the Road" features; most items are weeks old, so check dates)
-  - ABC News (US): https://abcnews.com/abcnews/topstories
-  - ABC News (Australia): https://www.abc.net.au/news/feed/51120/rss.xml
-  - Euronews: https://www.euronews.com/rss
-  - Positive News (UK): https://www.positive.news/feed/
-  - PBS NewsHour (US): https://www.pbs.org/newshour/feeds/rss/headlines
-  - MPR News (US): https://www.mprnews.org/feed/homepage (skip sports items and podcast trailers)
-  - Fox News (US): https://moxie.foxnews.com/google-publisher/latest.xml
-  - RTÉ (Ireland): https://www.rte.ie/feeds/rss/?index=/news/
-  - The Irish Times (Ireland): https://www.irishtimes.com/arc/outboundfeeds/feed-irish-news/?outputType=xml
-  - Irish Examiner (Ireland): https://www.irishexaminer.com/feed/35-top_news.xml
-  - Global News (Canada): https://globalnews.ca/feed/
-  - Kyiv Independent (Ukraine): https://kyivindependent.com/news-archive/rss/
-  - Premium Times (Nigeria): https://www.premiumtimesng.com/feed (skip items marked "Promoted Stories")
-  - Daily Maverick (South Africa): https://www.dailymaverick.co.za/dmrss/
-  - Dawn (Pakistan): https://www.dawn.com/feeds/home
-- Tier B (usually blocked from this environment; use a story only if its article page itself opens): Reuters, AP (Associated Press), AFP, BBC, The Guardian, The New York Times, The Washington Post, The Wall Street Journal, Financial Times, The Economist, NPR (feed: https://feeds.npr.org/1001/rss.xml), CNN, Der Spiegel, RNZ (feed: https://www.rnz.co.nz/rss/national.xml), South China Morning Post (feed: https://www.scmp.com/rss/91/feed).
-Some feeds are long and come back truncated; if a feed is cut off, read the rest (e.g. with offset reads) before judging it. Do not rely on a model summary of an unread part of a feed for dates.
-
-Method: web search is weak at date-limited queries, so read the outlets' feeds directly with WebFetch (or a web-fetch agent if WebFetch is not available), then open each candidate article.
-Also run a few web searches for recent survival, rescue, recovery and reunion stories to catch items the feeds miss.
+1. SEARCH. Find stories published in the last 72 hours (relative to when this run starts, Europe/Berlin time) by the outlets in feeds.yaml ONLY. RSS feeds are the primary method; web search is the fallback.
+- Read the source list first: gh api repos/hiya-g/Test/contents/feeds.yaml -H "Accept: application/vnd.github.raw" (read-only; this does not count as attaching or cloning the repo). If it cannot be read, say so in the final message and fall back to web search on the outlets named in this prompt's history (Al Jazeera English, CBS News, ABC News (US), ABC News (Australia), Euronews, Positive News, PBS NewsHour, MPR News, Fox News, RTÉ, The Irish Times, Irish Examiner, Global News, Kyiv Independent, Premium Times, Daily Maverick, Dawn, SBS News, TimesLIVE, NZ Herald, TheJournal.ie).
+- Why each feed has an unlock_search: WebFetch only opens a URL that came from a web search result or from a page it already opened in this session. It refuses URLs taken from feeds.yaml or from this prompt. So for every outlet with method "feed": run its unlock_search with WebSearch (same query and allowed_domains), then WebFetch the feed URL exactly as the search result gives it. Do this in the main session; if you must use a web-fetch agent, run the search yourself first and pass the agent the exact returned URL.
+- Read every feed fully. Feeds are often long and come back truncated; read the rest with offset reads before judging dates. Do not rely on a model summary of an unread part of a feed for dates.
+- Fallback, per outlet: use web search (allowed_domains = the outlet's domains, queries such as rescue, survived, recovery, reunited, cancer-free, freed, returned home) when the outlet's method is "search_only", when the unlock search does not return the feed URL, when the feed fails to load, or when the feed is stale (newest item more than 48 hours old).
+- Also run a few general web searches for recent survival, rescue, recovery and reunion stories to catch items the feeds miss; keep only results from outlets in feeds.yaml.
+- Tier B outlets in feeds.yaml (Reuters, AP, BBC, The Guardian, NYT and others) are usually blocked: use a story only if its article page itself opens.
 AP stories republished in full on abcnews.com (URLs containing "wireStory") count as AP reporting; list the outlet as "AP (via ABC News)".
 Open each candidate article to confirm the outlet, publication date and facts; a search snippet or feed description is not enough. If WebFetch reports a site is blocked or disallowed, do not try to reach it any other way (no curl, Python, mirrors or caches); move on.
 
 2. QUALIFY. Include a story only if ALL of these hold:
 - A real, named person or group got through serious adversity (illness, injury, disaster, war, poverty, loss, a long setback).
 - The positive outcome has already happened. Exclude hoped-for endings, fundraising appeals, "still fighting" stories.
-- It is original reporting by one of the outlets above (or AP via ABC News as described). Exclude sponsored content, opinion columns, and pieces that only rewrite a viral social media post.
+- It is original reporting by one of the outlets in feeds.yaml (or AP via ABC News as described). Exclude sponsored content, opinion columns, and pieces that only rewrite a viral social media post.
 - The publication date is confirmed as within the last 72 hours. If unsure, leave it out.
 Pick up to 5, ranked by how substantial the adversity and the outcome are. Fewer is fine. Never pad with weak stories. Merge duplicate coverage of the same story into one entry using the best source. Skip any story already in the doc's table or already in resilience-log.csv (check headlines and URLs in both; the 72-hour window overlaps earlier runs).
 
@@ -82,4 +65,4 @@ If this run added one or more stories, write the same rows (the same stories, in
 - One line: how many stories were added, their headlines, themes and places.
 - One line on the CSV: rows added and pushed to hiya-g/Test, or "CSV not touched: no new stories", or "CSV not updated: <reason>".
 - FLAG FOR REVIEW: any emerging themes as described above, or "No new themes" if none.
-- If any outlet's feed failed to load this run, name it in one extra line.
+- One line naming any outlet whose feed could not be unlocked, failed to load or was stale this run (and so was covered by web search only).

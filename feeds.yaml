@@ -1,0 +1,191 @@
+# Source list for the "Daily resilience stories" scheduled task.
+# Last verified: 2026-12-04 (every feed below loaded with items dated 3-4 Dec 2026, unless noted).
+#
+# WHY THERE IS AN unlock_search FOR EACH FEED
+# The page-reading tool (WebFetch) only opens a URL that came from a web search result, a page
+# it already opened, or a message typed live by the user. It refuses URLs read from this file
+# or from the task prompt. So each run first runs the unlock_search (WebSearch with the given
+# query and allowed_domains), then fetches the feed URL exactly as the search result returns it.
+# If the search returns a slightly different URL for the same feed, fetch the returned one.
+#
+# method:
+#   feed         = RSS first; web search fallback if the feed cannot be unlocked, fails, or is stale.
+#   search_only  = feed is blocked or unavailable; use web search (allowed_domains = domains) only.
+# A feed is "stale" if its newest item is more than 48 hours old.
+
+tier_a:
+  - outlet: Al Jazeera English
+    method: feed
+    domains: [aljazeera.com]
+    unlock_search: {query: "aljazeera rss all.xml", allowed_domains: [aljazeera.com]}
+    feeds:
+      - https://www.aljazeera.com/xml/rss/all.xml
+    notes: Open article links without the "?traffic_source=rss" suffix. Features listing https://www.aljazeera.com/features/ is worth a look when a search returns it.
+
+  - outlet: CBS News
+    method: feed
+    domains: [cbsnews.com]
+    unlock_search: {query: "cbsnews latest rss main", allowed_domains: [cbsnews.com]}
+    feeds:
+      - https://www.cbsnews.com/latest/rss/main
+      - https://www.cbsnews.com/latest/rss/us
+    notes: Steve Hartman "On the Road" feed could not be unlocked; cover it by web search ("Steve Hartman On the Road", allowed_domains cbsnews.com) and check dates.
+
+  - outlet: ABC News (US)
+    method: feed
+    domains: [abcnews.com, abcnews.go.com]
+    unlock_search: {query: "abc news topstories rss", allowed_domains: [abcnews.com, abcnews.go.com]}
+    feeds:
+      - https://abcnews.com/abcnews/topstories
+    notes: AP stories republished in full (URL contains "wireStory") are listed as "AP (via ABC News)".
+
+  - outlet: ABC News (Australia)
+    method: feed
+    domains: [abc.net.au]
+    unlock_search: {query: "abc news australia rss feed 51120", allowed_domains: [abc.net.au]}
+    feeds:
+      - https://www.abc.net.au/news/feed/51120/rss.xml
+
+  - outlet: Euronews
+    method: feed
+    domains: [euronews.com]
+    unlock_search: {query: "euronews rss", allowed_domains: [euronews.com]}
+    feeds:
+      - https://www.euronews.com/rss
+
+  - outlet: Positive News
+    method: feed
+    domains: [positive.news]
+    unlock_search: {query: "positive news feed", allowed_domains: [positive.news]}
+    feeds:
+      - https://www.positive.news/feed/
+
+  - outlet: PBS NewsHour
+    method: feed
+    domains: [pbs.org]
+    unlock_search: {query: "pbs newshour rss headlines feed", allowed_domains: [pbs.org]}
+    feeds:
+      - https://www.pbs.org/newshour/feeds/rss/headlines
+
+  - outlet: MPR News
+    method: feed
+    domains: [mprnews.org]
+    unlock_search: {query: "mpr news feed homepage", allowed_domains: [mprnews.org]}
+    feeds:
+      - https://www.mprnews.org/feed/homepage
+    notes: Skip sports items and podcast trailers.
+
+  - outlet: Fox News
+    method: feed
+    domains: [foxnews.com]
+    unlock_search: {query: "fox news latest xml google publisher feed", allowed_domains: [moxie.foxnews.com, foxnews.com]}
+    feeds:
+      - https://www.foxnews.com/rss.xml?category=us
+    notes: On 2026-12-04 the newest item was from 1 Dec (stale). If stale again, use web search fallback.
+
+  - outlet: RTÉ
+    method: feed
+    domains: [rte.ie]
+    unlock_search: {query: "rte news rss feed", allowed_domains: [rte.ie]}
+    feeds:
+      - https://www.rte.ie/feeds/rss/?index=%2Fnews%2F
+
+  - outlet: The Irish Times
+    method: feed
+    domains: [irishtimes.com]
+    unlock_search: {query: "irish times outboundfeeds feed irish news xml", allowed_domains: [irishtimes.com]}
+    feeds:
+      - https://www.irishtimes.com/arc/outboundfeeds/feed-irish-news/?from=0&size=20
+
+  - outlet: Irish Examiner
+    method: search_only
+    domains: [irishexaminer.com]
+    notes: No news feed URL is returned by search (only the business feed).
+
+  - outlet: Global News
+    method: feed
+    domains: [globalnews.ca]
+    unlock_search: {query: "global news feed", allowed_domains: [globalnews.ca]}
+    feeds:
+      - https://globalnews.ca/world/feed/
+    notes: Only the World feed unlocks; cover Canada stories by web search fallback.
+
+  - outlet: Kyiv Independent
+    method: feed
+    domains: [kyivindependent.com]
+    unlock_search: {query: "kyiv independent news archive rss", allowed_domains: [kyivindependent.com]}
+    feeds:
+      - https://kyivindependent.com/news-archive/rss/
+
+  - outlet: Premium Times
+    method: search_only
+    domains: [premiumtimesng.com]
+    notes: Main feed is not returned by search. Skip items marked "Promoted Stories".
+
+  - outlet: Daily Maverick
+    method: feed
+    domains: [dailymaverick.co.za]
+    unlock_search: {query: "daily maverick latest news dmrss", allowed_domains: [dailymaverick.co.za]}
+    feeds:
+      - https://www.dailymaverick.co.za/dmrss/
+    notes: Do not use the "?format=newsml" variant; it was stale (newest item 22 Nov).
+
+  - outlet: Dawn
+    method: feed
+    domains: [dawn.com]
+    unlock_search: {query: "dawn feeds home rss", allowed_domains: [dawn.com]}
+    feeds:
+      - https://www.dawn.com/feeds/newspaper/national
+    notes: The home feed is not returned by search; the national newspaper feed is.
+
+  - outlet: SBS News
+    added: 2026-12-04
+    method: feed
+    domains: [sbs.com.au]
+    unlock_search: {query: "SBS News RSS feed latest", allowed_domains: []}
+    feeds:
+      - https://www.sbs.com.au/news/topic/latest/feed
+    notes: Australia's public multicultural broadcaster. Feed holds about 2 days of items.
+
+  - outlet: TimesLIVE
+    added: 2026-12-04
+    method: feed
+    domains: [timeslive.co.za]
+    unlock_search: {query: "timeslive.co.za rss feed news", allowed_domains: []}
+    feeds:
+      - https://www.timeslive.co.za/arc/outboundfeeds/google-news-feed/
+    notes: South Africa (Arena Holdings, Sunday Times). Feed is long; read with offsets.
+
+  - outlet: NZ Herald
+    added: 2026-12-04
+    method: search_only
+    domains: [nzherald.co.nz]
+    notes: Feed refuses automated reading (robots). Article pages open with date and byline.
+
+  - outlet: TheJournal.ie
+    added: 2026-12-04
+    method: search_only
+    domains: [thejournal.ie]
+    notes: Feed refuses automated reading (robots). Article pages open with date and byline.
+
+# Tier B: usually blocked. Use a story only if its article page itself opens.
+tier_b:
+  - Reuters
+  - AP (Associated Press)
+  - AFP
+  - BBC
+  - The Guardian
+  - The New York Times
+  - The Washington Post
+  - The Wall Street Journal
+  - Financial Times
+  - The Economist
+  - NPR
+  - CNN
+  - Der Spiegel
+  - RNZ
+  - South China Morning Post
+
+# Checked 2026-12-04 and rejected:
+# BreakingNews.ie (being wound down by the Irish Times Group), The Better India (mostly sponsored
+# content), Gulf News (editorial record).
