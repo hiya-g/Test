@@ -1,5 +1,5 @@
 # Source list for the "Daily resilience stories" scheduled task.
-# Last verified: 2026-12-04 (every feed below loaded with items dated 3-4 Dec 2026, unless noted).
+# Last verified: 2026-12-04/05 (every feed below loaded with items dated 3-5 Dec 2026, unless noted).
 #
 # WHY THERE IS AN unlock_search FOR EACH FEED
 # The page-reading tool (WebFetch) only opens a URL that came from a web search result, a page
@@ -168,6 +168,656 @@ tier_a:
     domains: [thejournal.ie]
     notes: Feed refuses automated reading (robots). Article pages open with date and byline.
 
+  # ---- Added 2026-12-05 from the uploaded feed list (tested 4-5 Dec 2026) ----
+  - outlet: "Khaama Press"
+    country: "Afghanistan"
+    added: 2026-12-05
+    method: feed
+    domains: ["khaama.com"]
+    unlock_search: {query: "Khaama Press rss feed", allowed_domains: ["khaama.com"]}
+    feeds:
+      - https://www.khaama.com/feed/
+  - outlet: "Samoa News"
+    country: "American Samoa"
+    added: 2026-12-05
+    method: feed
+    domains: ["samoanews.com"]
+    unlock_search: {query: "Samoa News rss feed", allowed_domains: ["samoanews.com"]}
+    feeds:
+      - https://www.samoanews.com/taxonomy/term/1/feed/all
+  - outlet: "Buenos Aires Times"
+    country: "Argentina"
+    added: 2026-12-05
+    method: feed
+    domains: ["batimes.com.ar"]
+    unlock_search: {query: "batimes.com.ar feed", allowed_domains: ["batimes.com.ar"]}
+    feeds:
+      - https://batimes.com.ar/feed
+    notes: "Two-step unlock: search returns an article page that links /feed."
+  - outlet: "The Tribune"
+    country: "Bahamas"
+    added: 2026-12-05
+    method: feed
+    domains: ["tribune242.com"]
+    unlock_search: {query: "The Tribune Bahamas rss feed", allowed_domains: ["tribune242.com"]}
+    feeds:
+      - https://www.tribune242.com/rss/headlines/
+  - outlet: "Novinite (Sofia News Agency)"
+    country: "Bulgaria"
+    added: 2026-12-05
+    method: feed
+    domains: ["novinite.com"]
+    unlock_search: {query: "Novinite rss feed", allowed_domains: ["novinite.com"]}
+    feeds:
+      - https://www.novinite.com/services/news_rdf.php
+  - outlet: "Dominican Today"
+    country: "Dominican Republic"
+    added: 2026-12-05
+    method: feed
+    domains: ["dominicantoday.com"]
+    unlock_search: {query: "Dominican Today rss feed", allowed_domains: ["dominicantoday.com"]}
+    feeds:
+      - https://dominicantoday.com/feed/
+  - outlet: "3News (TV3)"
+    country: "Ghana"
+    added: 2026-12-05
+    method: feed
+    domains: ["3news.com"]
+    unlock_search: {query: "3news.com feed", allowed_domains: ["3news.com"]}
+    feeds:
+      - https://3news.com/feed.xml
+    notes: "Use query \"3news.com feed\"; the name query returns only tag pages."
+  - outlet: "Daily Guide"
+    country: "Ghana"
+    added: 2026-12-05
+    method: feed
+    domains: ["dailyguidenetwork.com"]
+    unlock_search: {query: "Daily Guide rss feed", allowed_domains: ["dailyguidenetwork.com"]}
+    feeds:
+      - https://dailyguidenetwork.com/feed/
+  - outlet: "Demerara Waves"
+    country: "Guyana"
+    added: 2026-12-05
+    method: feed
+    domains: ["demerarawaves.com"]
+    unlock_search: {query: "Demerara Waves rss feed", allowed_domains: ["demerarawaves.com"]}
+    feeds:
+      - https://demerarawaves.com/feed/
+  - outlet: "Kaieteur News"
+    country: "Guyana"
+    added: 2026-12-05
+    method: feed
+    domains: ["kaieteurnewsonline.com"]
+    unlock_search: {query: "Kaieteur News rss feed", allowed_domains: ["kaieteurnewsonline.com"]}
+    feeds:
+      - https://kaieteurnewsonline.com/feed/
+  - outlet: "The Reykjavík Grapevine"
+    country: "Iceland"
+    added: 2026-12-05
+    method: feed
+    domains: ["grapevine.is"]
+    unlock_search: {query: "Reykjavik Grapevine rss feed", allowed_domains: ["grapevine.is"]}
+    feeds:
+      - https://grapevine.is/feed/
+  - outlet: "Deccan Chronicle"
+    country: "India"
+    added: 2026-12-05
+    method: feed
+    domains: ["deccanchronicle.com"]
+    unlock_search: {query: "Deccan Chronicle rss feed", allowed_domains: ["deccanchronicle.com"]}
+    feeds:
+      - https://deccanchronicle.com/rss-feed
+  - outlet: "The Tribune"
+    country: "India"
+    added: 2026-12-05
+    method: feed
+    domains: ["publish.tribuneindia.com"]
+    unlock_search: {query: "The Tribune rss feed", allowed_domains: ["publish.tribuneindia.com"]}
+    feeds:
+      - https://publish.tribuneindia.com/state/punjab/feed/
+    notes: "Punjab state feed; Chandigarh and World feeds also exist."
+  - outlet: "Isle of Man Today"
+    country: "Isle of Man"
+    added: 2026-12-05
+    method: feed
+    domains: ["iomtoday.co.im"]
+    unlock_search: {query: "Isle of Man Today rss feed", allowed_domains: ["iomtoday.co.im"]}
+    feeds:
+      - https://www.iomtoday.co.im/rss-syndication
+  - outlet: "The Jerusalem Post"
+    country: "Israel"
+    added: 2026-12-05
+    method: feed
+    domains: ["jpost.com"]
+    unlock_search: {query: "The Jerusalem Post rss feed", allowed_domains: ["jpost.com"]}
+    feeds:
+      - https://www.jpost.com/rss/rssfeedsisraelnews.aspx
+    notes: "Use the Israel News feed; the front-page feed was stale."
+  - outlet: "The Gleaner"
+    country: "Jamaica"
+    added: 2026-12-05
+    method: feed
+    domains: ["jamaica-gleaner.com"]
+    unlock_search: {query: "The Gleaner rss feed", allowed_domains: ["jamaica-gleaner.com"]}
+    feeds:
+      - https://jamaica-gleaner.com/feed/news.xml
+    notes: "Search returns the /rss index page; fetch /feed/news.xml from it."
+  - outlet: "Libya Herald"
+    country: "Libya"
+    added: 2026-12-05
+    method: feed
+    domains: ["libyaherald.com"]
+    unlock_search: {query: "Libya Herald rss feed", allowed_domains: ["libyaherald.com"]}
+    feeds:
+      - https://libyaherald.com/feed
+    notes: "Search returns the /rss/ index page; fetch /feed from it."
+  - outlet: "The Times Group (Malawi)"
+    country: "Malawi"
+    added: 2026-12-05
+    method: feed
+    domains: ["times.mw"]
+    unlock_search: {query: "The Times Group (Malawi) rss feed", allowed_domains: ["times.mw"]}
+    feeds:
+      - https://times.mw/feed/
+  - outlet: "Free Malaysia Today"
+    country: "Malaysia"
+    added: 2026-12-05
+    method: feed
+    domains: ["freemalaysiatoday.com"]
+    unlock_search: {query: "Free Malaysia Today rss feed", allowed_domains: ["freemalaysiatoday.com"]}
+    feeds:
+      - https://www.freemalaysiatoday.com/feeds/rss/headlines
+  - outlet: "My Republica"
+    country: "Nepal"
+    added: 2026-12-05
+    method: feed
+    domains: ["myrepublica.nagariknetwork.com"]
+    unlock_search: {query: "My Republica rss feed", allowed_domains: ["myrepublica.nagariknetwork.com"]}
+    feeds:
+      - https://myrepublica.nagariknetwork.com/feeds
+  - outlet: "Legit.ng"
+    country: "Nigeria"
+    added: 2026-12-05
+    method: feed
+    domains: ["legit.ng"]
+    unlock_search: {query: "Legit.ng rss feed", allowed_domains: ["legit.ng"]}
+    feeds:
+      - https://www.legit.ng/rss/all.rss
+    notes: "Mix includes entertainment and sponsored-style items; skip those."
+  - outlet: "P.M. News"
+    country: "Nigeria"
+    added: 2026-12-05
+    method: feed
+    domains: ["pmnewsnigeria.com"]
+    unlock_search: {query: "P.M. News rss feed", allowed_domains: ["pmnewsnigeria.com"]}
+    feeds:
+      - https://pmnewsnigeria.com/feed/
+  - outlet: "The Sun (Nigeria)"
+    country: "Nigeria"
+    added: 2026-12-05
+    method: feed
+    domains: ["thesun.ng"]
+    unlock_search: {query: "The Sun Nigeria rss feed", allowed_domains: ["thesun.ng"]}
+    feeds:
+      - https://thesun.ng/feed/
+    notes: "Owner is a serving senator (Orji Uzor Kalu); judge political stories with care."
+  - outlet: "ARY News"
+    country: "Pakistan"
+    added: 2026-12-05
+    method: feed
+    domains: ["arynews.tv"]
+    unlock_search: {query: "ARY News rss feed", allowed_domains: ["arynews.tv"]}
+    feeds:
+      - https://arynews.tv/feed
+  - outlet: "The Express Tribune"
+    country: "Pakistan"
+    added: 2026-12-05
+    method: feed
+    domains: ["tribune.com.pk"]
+    unlock_search: {query: "The Express Tribune rss feed", allowed_domains: ["tribune.com.pk"]}
+    feeds:
+      - https://tribune.com.pk/feed/home
+  - outlet: "The Nation"
+    country: "Pakistan"
+    added: 2026-12-05
+    method: feed
+    domains: ["nation.com.pk"]
+    unlock_search: {query: "The Nation Pakistan rss feed", allowed_domains: ["nation.com.pk"]}
+    feeds:
+      - https://www.nation.com.pk/rss/top-stories
+  - outlet: "Daily Tribune"
+    country: "Philippines"
+    added: 2026-12-05
+    method: feed
+    domains: ["tribune.net.ph"]
+    unlock_search: {query: "Daily Tribune rss feed", allowed_domains: ["tribune.net.ph"]}
+    feeds:
+      - https://tribune.net.ph/rss.xml
+    notes: "Search may return /llms.txt, which lists rss.xml."
+  - outlet: "GMA News"
+    country: "Philippines"
+    added: 2026-12-05
+    method: feed
+    domains: ["data.gmanetwork.com", "gmanetwork.com"]
+    unlock_search: {query: "GMA News rss feed", allowed_domains: ["gmanetwork.com", "data.gmanetwork.com"]}
+    feeds:
+      - https://data.gmanetwork.com/gno/rss/news/feed.xml
+  - outlet: "GroundUp"
+    country: "South Africa"
+    added: 2026-12-05
+    method: feed
+    domains: ["groundup.org.za"]
+    unlock_search: {query: "GroundUp rss feed", allowed_domains: ["groundup.org.za"]}
+    feeds:
+      - https://groundup.org.za/sitenews/rss/
+    notes: "Search returns the /feeds/ index page; fetch sitenews/rss from it."
+  - outlet: "The Citizen"
+    country: "South Africa"
+    added: 2026-12-05
+    method: feed
+    domains: ["citizen.co.za"]
+    unlock_search: {query: "The Citizen rss feed", allowed_domains: ["citizen.co.za"]}
+    feeds:
+      - https://www.citizen.co.za/feed/
+  - outlet: "The Witness"
+    country: "South Africa"
+    added: 2026-12-05
+    method: feed
+    domains: ["witness.co.za"]
+    unlock_search: {query: "The Witness rss feed", allowed_domains: ["witness.co.za"]}
+    feeds:
+      - https://witness.co.za/local/special-categories/feed/
+    notes: "Use the local feed; the national-news feed carries Caxton network copy."
+  - outlet: "Kyiv Post"
+    country: "Ukraine"
+    added: 2026-12-05
+    method: feed
+    domains: ["kyivpost.com"]
+    unlock_search: {query: "Kyiv Post rss feed", allowed_domains: ["kyivpost.com"]}
+    feeds:
+      - https://www.kyivpost.com/feed
+    notes: "Carries syndicated TVP World copy; prefer Kyiv Post-bylined stories."
+  - outlet: "KPBS"
+    country: "United States"
+    added: 2026-12-05
+    method: feed
+    domains: ["kpbs.org"]
+    unlock_search: {query: "KPBS rss feed", allowed_domains: ["kpbs.org"]}
+    feeds:
+      - https://www.kpbs.org/index.rss
+    notes: "Mixes local and NPR national copy; prefer KPBS-bylined stories."
+  - outlet: "ProPublica"
+    country: "United States"
+    added: 2026-12-05
+    method: feed
+    domains: ["propublica.org"]
+    unlock_search: {query: "ProPublica rss feed", allowed_domains: ["propublica.org"]}
+    feeds:
+      - https://www.propublica.org/feeds/propublica/main
+  - outlet: "Roll Call"
+    country: "United States"
+    added: 2026-12-05
+    method: feed
+    domains: ["rollcall.com"]
+    unlock_search: {query: "Roll Call rss feed", allowed_domains: ["rollcall.com"]}
+    feeds:
+      - https://rollcall.com/feed/
+  - outlet: "Helsinki Times"
+    country: "Finland"
+    added: 2026-12-05
+    method: feed
+    domains: ["helsinkitimes.com", "helsinkitimes.fi"]
+    unlock_search: {query: "Helsinki Times rss feed", allowed_domains: ["helsinkitimes.com"]}
+    feeds:
+      - https://www.helsinkitimes.com/finland/finland-news/domestic.feed?type=rss
+    notes: "Site moved to helsinkitimes.com; only the Domestic section feed unlocks."
+  - outlet: "The Assam Tribune"
+    country: "India"
+    added: 2026-12-05
+    method: feed
+    domains: ["assamtribune.com"]
+    unlock_search: {query: "The Assam Tribune rss feed", allowed_domains: ["assamtribune.com"]}
+    feeds:
+      - https://assamtribune.com/feed
+  - outlet: "FrontPage Africa"
+    country: "Liberia"
+    added: 2026-12-05
+    method: feed
+    domains: ["frontpageafricaonline.com"]
+    unlock_search: {query: "FrontPage Africa rss feed", allowed_domains: ["frontpageafricaonline.com"]}
+    feeds:
+      - https://frontpageafricaonline.com/feed/
+    notes: "Two-step unlock: an article page from the search links /feed/ in its footer."
+  - outlet: "NL Times"
+    country: "Netherlands"
+    added: 2026-12-05
+    method: feed
+    domains: ["nltimes.nl"]
+    unlock_search: {query: "NL Times rss feed", allowed_domains: ["nltimes.nl"]}
+    feeds:
+      - https://nltimes.nl/rssfeed2
+    notes: "Non-standard date format (\"4 December 2026 - 20:20\")."
+  - outlet: "SunStar"
+    country: "Philippines"
+    added: 2026-12-05
+    method: feed
+    domains: ["sunstar.com.ph"]
+    unlock_search: {query: "SunStar rss feed", allowed_domains: ["sunstar.com.ph"]}
+    feeds:
+      - https://www.sunstar.com.ph/api/v1/collections/home.rss
+    notes: "Two-step unlock via a page footer. Mostly Davao edition; skip press releases."
+  - outlet: "The Philippine Star"
+    country: "Philippines"
+    added: 2026-12-05
+    method: feed
+    domains: ["philstar.com"]
+    unlock_search: {query: "The Philippine Star rss feed", allowed_domains: ["philstar.com"]}
+    feeds:
+      - https://www.philstar.com/rss/breakingnews
+    notes: "Use /rss/breakingnews; /rss/headlines was stale."
+  - outlet: "Meduza"
+    country: "Russia"
+    added: 2026-12-05
+    method: feed
+    domains: ["meduza.io"]
+    unlock_search: {query: "Meduza rss feed", allowed_domains: ["meduza.io"]}
+    feeds:
+      - https://meduza.io/rss/en/all
+    notes: "Short news items are often Interfax-credited; prefer Meduza-bylined pieces."
+  - outlet: "The Moscow Times"
+    country: "Russia"
+    added: 2026-12-05
+    method: feed
+    domains: ["themoscowtimes.com"]
+    unlock_search: {query: "The Moscow Times rss feed", allowed_domains: ["themoscowtimes.com"]}
+    feeds:
+      - https://www.themoscowtimes.com/rss/news/
+  - outlet: "Radio Tamazuj"
+    country: "South Sudan"
+    added: 2026-12-05
+    method: feed
+    domains: ["radiotamazuj.org"]
+    unlock_search: {query: "Radio Tamazuj rss feed", allowed_domains: ["radiotamazuj.org"]}
+    feeds:
+      - https://radiotamazuj.org/en/rss/news.xml
+  - outlet: "Ada Derana"
+    country: "Sri Lanka"
+    added: 2026-12-05
+    method: feed
+    domains: ["adaderana.lk"]
+    unlock_search: {query: "Ada Derana rss feed", allowed_domains: ["adaderana.lk"]}
+    feeds:
+      - https://adaderana.lk/rss.xml
+  - outlet: "Taipei Times"
+    country: "Taiwan"
+    added: 2026-12-05
+    method: feed
+    domains: ["taipeitimes.com"]
+    unlock_search: {query: "Taipei Times rss feed", allowed_domains: ["taipeitimes.com"]}
+    feeds:
+      - https://www.taipeitimes.com/xml/index.rss
+    notes: "RSS 1.0 (dc:date); all items share the daily print timestamp."
+  - outlet: "Chicago Sun-Times"
+    country: "United States"
+    added: 2026-12-05
+    method: feed
+    domains: ["chicago.suntimes.com"]
+    unlock_search: {query: "Chicago Sun-Times rss feed", allowed_domains: ["chicago.suntimes.com"]}
+    feeds:
+      - https://chicago.suntimes.com/rss/news/index.xml
+  - outlet: "The Salt Lake Tribune"
+    country: "United States"
+    added: 2026-12-05
+    method: feed
+    domains: ["sltrib.com"]
+    unlock_search: {query: "The Salt Lake Tribune rss feed", allowed_domains: ["sltrib.com"]}
+    feeds:
+      - https://www.sltrib.com/arc/outboundfeeds/rss/?outputType=xml
+    notes: "Search returns the /rss/ index page; it links the all-stories feed."
+  - outlet: "WBUR"
+    country: "United States"
+    added: 2026-12-05
+    method: feed
+    domains: ["rss.wbur.org", "wbur.org"]
+    unlock_search: {query: "WBUR rss feed", allowed_domains: ["rss.wbur.org", "wbur.org"]}
+    feeds:
+      - https://rss.wbur.org/wbur/rss
+    notes: "Feed can lag a day; feed links refused, open articles via the wbur.org /news page or search."
+  - outlet: "Bernews"
+    country: "Bermuda"
+    added: 2026-12-05
+    method: search_only
+    domains: ["bernews.com"]
+  - outlet: "The Copenhagen Post"
+    country: "Denmark"
+    added: 2026-12-05
+    method: search_only
+    domains: ["cphpost.dk"]
+  - outlet: "Starr FM"
+    country: "Ghana"
+    added: 2026-12-05
+    method: search_only
+    domains: ["starrfm.com.gh"]
+  - outlet: "Iceland Review"
+    country: "Iceland"
+    added: 2026-12-05
+    method: search_only
+    domains: ["icelandreview.com"]
+  - outlet: "DT Next"
+    country: "India"
+    added: 2026-12-05
+    method: search_only
+    domains: ["dtnext.in"]
+  - outlet: "Onmanorama"
+    country: "India"
+    added: 2026-12-05
+    method: search_only
+    domains: ["onmanorama.com"]
+  - outlet: "Newstalk"
+    country: "Ireland"
+    added: 2026-12-05
+    method: search_only
+    domains: ["newstalk.com"]
+  - outlet: "The Echo"
+    country: "Ireland"
+    added: 2026-12-05
+    method: search_only
+    domains: ["echolive.ie"]
+  - outlet: "RJR News"
+    country: "Jamaica"
+    added: 2026-12-05
+    method: search_only
+    domains: ["radiojamaicanewsonline.com"]
+  - outlet: "The New Dawn"
+    country: "Liberia"
+    added: 2026-12-05
+    method: search_only
+    domains: ["thenewdawnliberia.com"]
+  - outlet: "Macau Daily Times"
+    country: "Macao SAR China"
+    added: 2026-12-05
+    method: search_only
+    domains: ["macaudailytimes.com.mo"]
+  - outlet: "The Sun"
+    country: "Malaysia"
+    added: 2026-12-05
+    method: search_only
+    domains: ["thesun.my"]
+  - outlet: "Nepali Times"
+    country: "Nepal"
+    added: 2026-12-05
+    method: search_only
+    domains: ["nepalitimes.com"]
+  - outlet: "The Annapurna Express"
+    country: "Nepal"
+    added: 2026-12-05
+    method: search_only
+    domains: ["theannapurnaexpress.com"]
+  - outlet: "Cape Times"
+    country: "South Africa"
+    added: 2026-12-05
+    method: search_only
+    domains: ["capetimes.co.za"]
+  - outlet: "Daily Dispatch"
+    country: "South Africa"
+    added: 2026-12-05
+    method: search_only
+    domains: ["dailydispatch.co.za"]
+  - outlet: "The Herald"
+    country: "South Africa"
+    added: 2026-12-05
+    method: search_only
+    domains: ["theherald.co.za"]
+  - outlet: "The Mercury"
+    country: "South Africa"
+    added: 2026-12-05
+    method: search_only
+    domains: ["themercury.co.za"]
+  - outlet: "The Korea Herald"
+    country: "South Korea"
+    added: 2026-12-05
+    method: search_only
+    domains: ["koreaherald.com"]
+    notes: "Feed index found but feeds refused."
+  - outlet: "Trinidad Guardian"
+    country: "Trinidad & Tobago"
+    added: 2026-12-05
+    method: search_only
+    domains: ["guardian.co.tt"]
+    notes: "Trinidad Guardian."
+  - outlet: "Interfax-Ukraine"
+    country: "Ukraine"
+    added: 2026-12-05
+    method: search_only
+    domains: ["en.interfax.com.ua"]
+    notes: "Wire agency; feed blocked by robots."
+  - outlet: "LAist (KPCC)"
+    country: "United States"
+    added: 2026-12-05
+    method: search_only
+    domains: ["laist.com"]
+  - outlet: "Times of Eswatini"
+    country: "Eswatini"
+    added: 2026-12-05
+    method: search_only
+    domains: ["times.co.sz"]
+  - outlet: "The Reporter"
+    country: "Ethiopia"
+    added: 2026-12-05
+    method: search_only
+    domains: ["thereporterethiopia.com"]
+  - outlet: "The Standard"
+    country: "Gambia"
+    added: 2026-12-05
+    method: search_only
+    domains: ["standard.gm"]
+  - outlet: "The Asian Age"
+    country: "India"
+    added: 2026-12-05
+    method: search_only
+    domains: ["asianage.com"]
+  - outlet: "The Hans India"
+    country: "India"
+    added: 2026-12-05
+    method: search_only
+    domains: ["thehansindia.com"]
+  - outlet: "The News Minute"
+    country: "India"
+    added: 2026-12-05
+    method: search_only
+    domains: ["thenewsminute.com"]
+  - outlet: "The Sentinel"
+    country: "India"
+    added: 2026-12-05
+    method: search_only
+    domains: ["sentinelassam.com"]
+    notes: "A fresh news sitemap can be used to list recent stories."
+  - outlet: "Citizen Digital"
+    country: "Kenya"
+    added: 2026-12-05
+    method: search_only
+    domains: ["citizen.digital"]
+  - outlet: "NTV Kenya"
+    country: "Kenya"
+    added: 2026-12-05
+    method: search_only
+    domains: ["ntvkenya.co.ke"]
+  - outlet: "Prishtina Insight"
+    country: "Kosovo"
+    added: 2026-12-05
+    method: search_only
+    domains: ["prishtinainsight.com"]
+  - outlet: "Naharnet"
+    country: "Lebanon"
+    added: 2026-12-05
+    method: search_only
+    domains: ["naharnet.com"]
+  - outlet: "The Kathmandu Post"
+    country: "Nepal"
+    added: 2026-12-05
+    method: search_only
+    domains: ["kathmandupost.com"]
+  - outlet: "DutchNews.nl"
+    country: "Netherlands"
+    added: 2026-12-05
+    method: search_only
+    domains: ["dutchnews.nl"]
+    notes: "Feed blocked by robots."
+  - outlet: "The Spinoff"
+    country: "New Zealand"
+    added: 2026-12-05
+    method: search_only
+    domains: ["thespinoff.co.nz"]
+  - outlet: "Blueprint"
+    country: "Nigeria"
+    added: 2026-12-05
+    method: search_only
+    domains: ["blueprint.ng"]
+  - outlet: "The Portugal News"
+    country: "Portugal"
+    added: 2026-12-05
+    method: search_only
+    domains: ["theportugalnews.com"]
+    notes: "Some items are Lusa wire copy."
+  - outlet: "The San Juan Daily Star"
+    country: "Puerto Rico"
+    added: 2026-12-05
+    method: search_only
+    domains: ["sanjuandailystar.com"]
+  - outlet: "Daily Mirror (Sri Lanka)"
+    country: "Sri Lanka"
+    added: 2026-12-05
+    method: search_only
+    domains: ["dailymirror.lk"]
+  - outlet: "The Voice"
+    country: "St. Lucia"
+    added: 2026-12-05
+    method: search_only
+    domains: ["thevoiceslu.com"]
+  - outlet: "CNC3"
+    country: "Trinidad & Tobago"
+    added: 2026-12-05
+    method: search_only
+    domains: ["cnc3.co.tt"]
+  - outlet: "GBH News"
+    country: "United States"
+    added: 2026-12-05
+    method: search_only
+    domains: ["wgbh.org"]
+    notes: "Much AP copy; prefer GBH-bylined stories."
+  - outlet: "The Texas Tribune"
+    country: "United States"
+    added: 2026-12-05
+    method: search_only
+    domains: ["texastribune.org"]
+    notes: "Feed unreachable (robots)."
+  - outlet: "MercoPress"
+    country: "Uruguay"
+    added: 2026-12-05
+    method: search_only
+    domains: ["en.mercopress.com"]
+    notes: "Only the Venezuela feed is fresh; no author names on articles."
+
 # Tier B: usually blocked. Use a story only if its article page itself opens.
 tier_b:
   - Reuters
@@ -189,3 +839,16 @@ tier_b:
 # Checked 2026-12-04 and rejected:
 # BreakingNews.ie (being wound down by the Irish Times Group), The Better India (mostly sponsored
 # content), Gulf News (editorial record).
+
+# Tested 2026-12-04/05 from the uploaded list and NOT added:
+# - Tabloid / state-aligned: Sowetan (tabloid format per Wikipedia), Republic World (right-wing, accused of pro-BJP bias,
+#   breached TRAI rules per Wikipedia). All outlets flagged tabloid or state-aligned at picking were never tested.
+# - State-owned: Channel 4 News, Yle, LSM (also every outlet flagged state-owned at picking).
+# - Paywall / paid content: Mexico News Daily (metered paywall), NewsDay Zimbabwe, Newslaundry.
+# - Narrow or non-English feed only: ANSA (Italian), Greater Kashmir (opinion), The Observer Uganda (lifestyle), Michigan Public (one tag).
+# - Mostly wire copy or press releases: Daily Excelsior, Free Press Journal, The Source (USVI), Scripps News, The Baltic Times, United News of India.
+# - Wrong outlet / closed / gone: english.himalayatimes.com.np (not The Himalayan Times), Searchlight (St Vincent, paused), UNIAN English, The Star (Kenya).
+# - Weak checks: Otago Daily Times (only a quiz page loaded), KERA (no dates), The Point (advertorial sample), Nile Post (betting promo),
+#   The Independent Uganda (flaky), Ghanaian Chronicle (mostly non-Ghana copy), The Friday Times (mostly opinion).
+# - Articles blocked or search refused: 43 and 22 outlets respectively (e.g. NPR, Rappler, RNZ, The Hill, UPI, Newsweek, The Guardian,
+#   The Independent, Evening Standard, Manchester Evening News, Belfast Telegraph, NJ.com, OregonLive, Cleveland.com).
